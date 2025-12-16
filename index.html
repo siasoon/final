@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitTracker — Мой фитнес-трекер</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <span class="logo__icon">💪</span>
+        <h1 class="logo__title">FitTracker</h1>
+      </div>
+
+      <nav class="nav">
+        <a href="#calculator" class="nav__link">Калькулятор</a>
+        <a href="#timer" class="nav__link">Таймер</a>
+        <a href="#results" class="nav__link">Результаты</a>
+        <a href="#feedback" class="nav__link">Обратная связь</a>
+      </nav>
+
+      <button id="themeBtn" class="btn btn--secondary" type="button">
+        🌙 Тема
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="site-main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h2 class="hero__title">Добро пожаловать в FitTracker</h2>
+          <p class="hero__subtitle">
+            Отслеживай свои тренировки, считай калории и достигай своих целей в фитнесе.
+          </p>
+
+          <ul class="hero__list">
+            <li>📊 Калькулятор калорий для разных упражнений</li>
+            <li>⏱️ Таймер для отслеживания времени тренировки</li>
+            <li>📈 Таблица результатов с историей</li>
+            <li>💬 Обратная связь для улучшения</li>
+          </ul>
+
+          <a href="#calculator" class="btn btn--primary">
+            Начать сейчас
+          </a>
+        </div>
+
+        <figure class="hero-image">
+          <img
+            src="https://via.placeholder.com/400x300?text=Fitness+Tracker"
+            alt="Иллюстрация фитнес-трекера"
+            class="hero-image__img"
+          />
+        </figure>
+      </div>
+    </section>
+
+    <!-- CALCULATOR SECTION -->
+    <section id="calculator" class="section">
+      <div class="container">
+        <h2 class="section__title">Калькулятор сожженных калорий</h2>
+        <p class="section__subtitle">
+          Выберите упражнение, введите время и узнайте, сколько калорий вы потратили.
+        </p>
+
+        <div class="calculator-wrapper">
+          <div class="card">
+            <h3 class="card__title">Рассчет калорий</h3>
+
+            <div class="form-group">
+              <label class="label">
+                <span>Упражнение</span>
+                <select id="exercise" class="input">
+                  <option value="">-- Выбрать --</option>
+                  <option value="running">Бег (10 км/ч)</option>
+                  <option value="cycling">Велосипед (20 км/ч)</option>
+                  <option value="swimming">Плавание</option>
+                  <option value="gym">Тренажерный зал</option>
+                  <option value="yoga">Йога</option>
+                  <option value="walking">Ходьба (быстрая)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label class="label">
+                <span>Вес (кг)</span>
+                <input
+                  id="weight"
+                  type="number"
+                  class="input"
+                  placeholder="70"
+                  min="40"
+                  max="200"
+                />
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label class="label">
+                <span>Время (минуты)</span>
+                <input
+                  id="time"
+                  type="number"
+                  class="input"
+                  placeholder="30"
+                  min="1"
+                  max="240"
+                />
+              </label>
+            </div>
+
+            <button id="calcBtn" class="btn btn--primary" type="button">
+              Рассчитать
+            </button>
+
+            <div id="calcResult" class="result-box hidden">
+              <p class="result-box__text">
+                Вы сожгли
+                <span id="caloriesValue" class="result-box__value">0</span>
+                <strong>ккал</strong>
+              </p>
+            </div>
+          </div>
+
+          <div class="card info-card">
+            <h3 class="card__title">📚 Информация</h3>
+            <p>
+              Расчет основан на среднестатистических значениях. Реальное сжигание калорий зависит от интенсивности, возраста и метаболизма.
+            </p>
+            <ul class="info-list">
+              <li><strong>Бег:</strong> ~10–12 ккал/мин</li>
+              <li><strong>Велосипед:</strong> ~7–9 ккал/мин</li>
+              <li><strong>Плавание:</strong> ~8–10 ккал/мин</li>
+              <li><strong>Тренажерный зал:</strong> ~6–8 ккал/мин</li>
+              <li><strong>Йога:</strong> ~3–4 ккал/мин</li>
+              <li><strong>Ходьба:</strong> ~4–5 ккал/мин</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMER SECTION -->
+    <section id="timer" class="section section--alt">
+      <div class="container">
+        <h2 class="section__title">Таймер тренировки</h2>
+        <p class="section__subtitle">
+          Установите время и начните тренировку. Таймер подаст сигнал при завершении.
+        </p>
+
+        <div class="timer-wrapper">
+          <div class="card timer-card">
+            <h3 class="card__title">Запустить таймер</h3>
+
+            <div class="timer-display">
+              <span id="timerDisplay" class="timer-display__text">00:00</span>
+            </div>
+
+            <div class="form-group">
+              <label class="label">
+                <span>Минуты</span>
+                <input
+                  id="timerMinutes"
+                  type="number"
+                  class="input"
+                  placeholder="10"
+                  min="0"
+                  max="60"
+                />
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label class="label">
+                <span>Секунды</span>
+                <input
+                  id="timerSeconds"
+                  type="number"
+                  class="input"
+                  placeholder="0"
+                  min="0"
+                  max="59"
+                />
+              </label>
+            </div>
+
+            <div class="timer-buttons">
+              <button id="startBtn" class="btn btn--success" type="button">
+                Старт
+              </button>
+              <button id="pauseBtn" class="btn btn--warning" type="button" disabled>
+                Пауза
+              </button>
+              <button id="resetBtn" class="btn btn--secondary" type="button">
+                Сброс
+              </button>
+            </div>
+
+            <p id="timerMsg" class="muted timer-msg"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS TABLE SECTION -->
+    <section id="results" class="section">
+      <div class="container">
+        <h2 class="section__title">Ваши результаты</h2>
+        <p class="section__subtitle">
+          Таблица с историей ваших тренировок. Нажмите на строку для выбора, используйте кнопки для действий.
+        </p>
+
+        <div class="table-wrapper">
+          <table class="table">
+            <thead class="table__head">
+              <tr>
+                <th class="table__cell">
+                  <input id="selectAll" type="checkbox" />
+                </th>
+                <th class="table__cell">Дата</th>
+                <th class="table__cell">Упражнение</th>
+                <th class="table__cell">Время (мин)</th>
+                <th class="table__cell">Калории (ккал)</th>
+                <th class="table__cell">Статус</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody" class="table__body">
+              <!-- Заполняется JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-actions">
+          <button id="addRowBtn" class="btn btn--primary" type="button">
+            ➕ Добавить результат
+          </button>
+          <button id="deleteSelectedBtn" class="btn btn--danger" type="button">
+            🗑️ Удалить выбранные
+          </button>
+          <button id="clearTableBtn" class="btn btn--secondary" type="button">
+            Очистить всё
+          </button>
+        </div>
+
+        <p id="tableMsg" class="muted table-msg"></p>
+      </div>
+    </section>
+
+    <!-- FEEDBACK SECTION -->
+    <section id="feedback" class="section section--alt">
+      <div class="container">
+        <h2 class="section__title">Обратная связь</h2>
+        <p class="section__subtitle">
+          Ваше мнение помогает нам улучшить приложение. Оставьте комментарий!
+        </p>
+
+        <div class="feedback-wrapper">
+          <div class="card feedback-card">
+            <h3 class="card__title">Написать нам</h3>
+
+            <form id="feedbackForm" class="form">
+              <div class="form-group">
+                <label class="label">
+                  <span>Ваше имя</span>
+                  <input
+                    id="feedbackName"
+                    type="text"
+                    class="input"
+                    placeholder="Иван"
+                    required
+                  />
+                </label>
+              </div>
+
+              <div class="form-group">
+                <label class="label">
+                  <span>Email</span>
+                  <input
+                    id="feedbackEmail"
+                    type="email"
+                    class="input"
+                    placeholder="ivan@example.com"
+                    required
+                  />
+                </label>
+              </div>
+
+              <div class="form-group">
+                <label class="label">
+                  <span>Сообщение</span>
+                  <textarea
+                    id="feedbackMessage"
+                    class="input textarea"
+                    placeholder="Ваше мнение или предложение..."
+                    rows="5"
+                    required
+                  ></textarea>
+                </label>
+              </div>
+
+              <label class="checkbox-label">
+                <input id="feedbackAgree" type="checkbox" required />
+                <span>Я согласен обработку личных данных</span>
+              </label>
+
+              <button type="submit" class="btn btn--primary btn--full">
+                Отправить
+              </button>
+            </form>
+
+            <p id="feedbackMsg" class="muted feedback-msg"></p>
+          </div>
+
+          <div class="card">
+            <h3 class="card__title">📮 Отзывы</h3>
+            <ul id="feedbackList" class="feedback-list">
+              <!-- Заполняется JS -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2025 FitTracker. Все права защищены.</p>
+      <ul class="footer-links">
+        <li><a href="#top">Наверх</a></li>
+        <li><a href="#calculator">Калькулятор</a></li>
+        <li><a href="#timer">Таймер</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
